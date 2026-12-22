@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Selector 1-100</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .number {
+            background: black;
+            color: white;
+            border-radius: 50%;
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .number.selected {
+            background: green;
+        }
+
+        button {
+            padding: 10px 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Number Selector</h1>
+    <p>Click a number to change its color.</p>
+
+    <div class="container" id="numbers"></div>
+
+    <button onclick="resetNumbers()">Reset</button>
+
+    <script>
+        const container = document.getElementById("numbers");
+
+        for (let i = 1; i <= 100; i++) {
+
+            let number = document.createElement("div");
+
+            number.className = "number";
+            number.textContent = i;
+
+            number.onclick = function() {
+                number.classList.toggle("selected");
+            };
+
+            container.appendChild(number);
+        }
+
+        function resetNumbers() {
+            document.querySelectorAll(".number").forEach(number => {
+                number.classList.remove("selected");
+            });
+        }
+    </script>
+
+</body>
+</html>
